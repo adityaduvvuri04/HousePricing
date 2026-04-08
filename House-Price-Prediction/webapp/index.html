@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Listings Viewer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>House Listings Viewer</h1>
+      <p>Browse house data from the housing dataset using a simple web interface.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-card">
+      <h2>Search and Filter Houses</h2>
+      <form id="filter-form">
+        <div class="grid">
+          <label>
+            Min Area (sq ft)
+            <input type="number" id="min-area" placeholder="e.g. 3000" min="0" />
+          </label>
+          <label>
+            Bedrooms
+            <input type="number" id="bedrooms" placeholder="e.g. 3" min="0" />
+          </label>
+          <label>
+            Bathrooms
+            <input type="number" id="bathrooms" placeholder="e.g. 2" min="0" />
+          </label>
+          <label>
+            Stories
+            <input type="number" id="stories" placeholder="e.g. 2" min="0" />
+          </label>
+          <label>
+            Parking
+            <input type="number" id="parking" placeholder="e.g. 2" min="0" />
+          </label>
+          <label>
+            Search
+            <input type="text" id="search" placeholder="Search by road or preferred area" />
+          </label>
+          <label>
+            Min Price (₹)
+            <input type="number" id="min-price" placeholder="e.g. 3000000" min="0" />
+          </label>
+          <label>
+            Max Price (₹)
+            <input type="number" id="max-price" placeholder="e.g. 10000000" min="0" />
+          </label>
+          <label>
+            Preferred Area
+            <select id="prefarea">
+              <option value="">Any</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label>
+            Main Road
+            <select id="mainroad">
+              <option value="">Any</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label>
+            Air Conditioning
+            <select id="airconditioning">
+              <option value="">Any</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button type="submit" class="primary-button">Apply Filters</button>
+          <button type="button" id="reset-button" class="secondary-button">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="section-card stats-card">
+      <div class="stats-grid">
+        <div class="stats-item">
+          <span>Total Houses</span>
+          <strong id="total-count">0</strong>
+        </div>
+        <div class="stats-item">
+          <span>Average Price</span>
+          <strong id="average-price">₹0</strong>
+        </div>
+        <div class="stats-item">
+          <span>Average Area</span>
+          <strong id="average-area">0 sq ft</strong>
+        </div>
+        <div class="stats-item">
+          <span>Average Bedrooms</span>
+          <strong id="average-bedrooms">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <div>
+          <h2>House Listings</h2>
+          <div id="summary">Loading house data...</div>
+        </div>
+        <div class="table-actions">
+          <label>
+            Sort by
+            <select id="sort-select">
+              <option value="none">Default</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="area-asc">Area: Small to Large</option>
+              <option value="area-desc">Area: Large to Small</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table id="house-table">
+          <thead>
+            <tr>
+              <th>Price</th>
+              <th>Area</th>
+              <th>Bedrooms</th>
+              <th>Bathrooms</th>
+              <th>Stories</th>
+              <th>Parking</th>
+              <th>Main Road</th>
+              <th>Pref Area</th>
+              <th>Air Conditioning</th>
+            </tr>
+          </thead>
+          <tbody id="house-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card chart-card">
+      <div class="section-header">
+        <div>
+          <h2>Average Price by Bedrooms</h2>
+          <div class="chart-note">This graph updates based on your filters.</div>
+        </div>
+        <div class="table-actions">
+          <label>
+            Chart type
+            <select id="chart-type">
+              <option value="bar">Bar</option>
+              <option value="line">Line</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="house-chart" width="900" height="380"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

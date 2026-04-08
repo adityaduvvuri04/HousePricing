@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.python-version
+
+# Jupyter
+.ipynb_checkpoints
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local environment
+env/
+venv/
+.venv/
+
+# Log files
+*.log
+
+# Node
+node_modules/
+
+# Local Python package installer cache
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Web app data
+webapp/data/housing.csv
